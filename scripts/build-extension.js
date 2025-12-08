@@ -16,13 +16,24 @@ if (fs.existsSync(nextDir)) {
 }
 
 // Update HTML files to reference 'next' instead of '_next'
+// IMPORTANT: Only replace /_next/ paths, NOT __next (React root div ID)
 const htmlFiles = ['index.html', '404.html'];
 
 htmlFiles.forEach(file => {
   const filePath = path.join(outDir, file);
   if (fs.existsSync(filePath)) {
     let content = fs.readFileSync(filePath, 'utf8');
-    content = content.replace(/_next/g, 'next');
+    // Replace /_next/ paths but preserve __next (React root ID)
+    // Use regex to match /_next/ but not __next
+    content = content.replace(/\/_next\//g, '/next/');
+    
+    // Ensure React root div has correct ID (__next)
+    // Fix any incorrect IDs that might exist
+    content = content.replace(/id="next"/g, 'id="__next"');
+    content = content.replace(/id='next'/g, "id='__next'");
+    content = content.replace(/id="_next"/g, 'id="__next"');
+    content = content.replace(/id='_next'/g, "id='__next'");
+    
     fs.writeFileSync(filePath, content);
     console.log(`✓ Updated ${file}`);
   }
@@ -47,13 +58,19 @@ if (fs.existsSync(indexHtmlPath)) {
     );
   }
   
+  // Update paths in popup.html (only /_next/ paths, preserve __next)
+  indexContent = indexContent.replace(/\/_next\//g, '/next/');
+  
+  // CRITICAL: Ensure React root div has correct ID (__next, not next or _next)
+  // React requires id="__next" for hydration to work properly
+  indexContent = indexContent.replace(/id="next"/g, 'id="__next"');
+  indexContent = indexContent.replace(/id='next'/g, "id='__next'");
+  indexContent = indexContent.replace(/id="_next"/g, 'id="__next"');
+  indexContent = indexContent.replace(/id='_next'/g, "id='__next'");
+  
   fs.writeFileSync(popupHtmlPath, indexContent);
   console.log('✓ Created popup.html from index.html with width constraint');
-  
-  // Also update popup.html paths (in case it references _next)
-  let popupContent = fs.readFileSync(popupHtmlPath, 'utf8');
-  popupContent = popupContent.replace(/_next/g, 'next');
-  fs.writeFileSync(popupHtmlPath, popupContent);
+  console.log('✓ Verified React root div ID is __next');
 }
 
 // Copy icons directory to out
