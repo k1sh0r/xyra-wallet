@@ -1,4 +1,4 @@
-# Tech-Spec: Xyra Wallet Extension - Dashboard Frontend
+# Tech-Spec: Janction Wallet Extension - Dashboard Frontend
 
 **Created:** 2025-12-04
 **Status:** ✅ Completed - Implementation Finished
@@ -7,7 +7,7 @@
 
 ### Problem Statement
 
-Build a frontend-only mockup/prototype for the Xyra crypto wallet browser extension dashboard. The goal is to demonstrate the user experience and visual design for token balance display and token list management. This is a prototype to showcase the UI/UX before implementing full blockchain integration.
+Build a frontend-only mockup/prototype for the Janction crypto wallet browser extension dashboard. The goal is to demonstrate the user experience and visual design for token balance display and token list management. This is a prototype to showcase the UI/UX before implementing full blockchain integration.
 
 ### Solution
 
@@ -51,7 +51,7 @@ The extension will use React/Next.js with Tailwind CSS, mapped to the existing K
 
 **Project Structure:**
 ```
-xyra-wallet/
+janction-wallet/
 ├── public/
 │   ├── manifest.json          # Extension manifest
 │   └── popup.html            # Extension popup entry point

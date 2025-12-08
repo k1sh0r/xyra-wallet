@@ -16,7 +16,9 @@ export default function ActionButton({ label, icon, primary = false }: ActionBut
             : 'bg-surface-2 hover:bg-surface-3'
         } group-hover:scale-105`}
       >
-        {icon}
+        <div className={primary ? 'text-black' : ''}>
+          {icon}
+        </div>
       </div>
       <span className="text-text-2 text-sm">{label}</span>
     </button>

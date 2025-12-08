@@ -1,6 +1,6 @@
-# Xyra Wallet Extension
+# Janction Wallet Extension
 
-Frontend-only mockup/prototype for the Xyra crypto wallet browser extension dashboard.
+Frontend-only mockup/prototype for the Janction crypto wallet browser extension dashboard.
 
 ## Tech Stack
 
@@ -29,7 +29,7 @@ This automatically renames `_next` to `next` (required for browser extensions - 
 ## Project Structure
 
 ```
-xyra-wallet/
+janction-wallet/
 ├── src/
 │   ├── components/     # React components
 │   ├── pages/         # Next.js pages

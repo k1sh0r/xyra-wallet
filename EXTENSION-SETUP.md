@@ -13,7 +13,7 @@
    - Enable "Developer mode" (toggle in top-right corner)
    - Click "Load unpacked"
    - Select the `out` folder from this project
-   - The Xyra Wallet icon should appear in your extensions
+   - The Janction Wallet icon should appear in your extensions
 
 3. **Load in Firefox:**
    - Open `about:debugging#/runtime/this-firefox`

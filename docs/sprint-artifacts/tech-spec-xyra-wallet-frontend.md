@@ -1,4 +1,4 @@
-# Tech-Spec: Xyra Wallet Extension Frontend (Dashboard MVP)
+# Tech-Spec: Janction Wallet Extension Frontend (Dashboard MVP)
 
 **Created:** 2025-12-04
 **Status:** Ready for Development
@@ -6,7 +6,7 @@
 ## Overview
 
 ### Problem Statement
-We need a high-fidelity frontend prototype for the Xyra Wallet browser extension. It must demonstrate the core user experience (dashboard, balance, token list) without requiring a backend or blockchain connection yet.
+We need a high-fidelity frontend prototype for the Janction Wallet browser extension. It must demonstrate the core user experience (dashboard, balance, token list) without requiring a backend or blockchain connection yet.
 
 ### Solution
 Build a **Next.js Static HTML Application** (SPA) optimized for browser extension deployment. Use **Tailwind CSS** for styling, strictly adhering to the "Kana Colors" dark mode design system to ensure a premium, futuristic aesthetic.

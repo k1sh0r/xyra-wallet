@@ -8,11 +8,11 @@ interface NavItemProps {
 
 function NavItem({ label, icon, active = false }: NavItemProps) {
   return (
-    <button className="flex flex-col items-center gap-1 py-2 px-4">
-      <div className={active ? 'text-primary' : 'text-text-1'}>
+    <button className="flex flex-col items-center gap-1.5 py-1 px-3 flex-1">
+      <div className={`${active ? 'text-primary' : 'text-text-1'} w-5 h-5`}>
         {icon}
       </div>
-      <span className={`text-xs ${active ? 'text-primary' : 'text-text-2'}`}>
+      <span className={`text-xs font-medium ${active ? 'text-primary' : 'text-text-2'}`}>
         {label}
       </span>
     </button>
@@ -21,7 +21,7 @@ function NavItem({ label, icon, active = false }: NavItemProps) {
 
 export default function BottomNav() {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-surface-1 border-t border-border-1 flex items-center justify-around py-2">
+    <nav className="fixed bottom-0 left-0 right-0 bg-surface-1 border-t border-border-1 flex items-center justify-around py-3 px-2">
       <NavItem
         label="Portfolio"
         active
